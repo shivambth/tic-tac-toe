@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Classic Tic Tac Toe game with AI opponent, score tracking, and animations">
+    <title>Tic Tac Toe</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-left">
+                <h1 class="app-title">Tic Tac Toe</h1>
+                <p class="app-subtitle">Classic Strategy Game</p>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme">
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                </button>
+                <button class="icon-btn" id="settings-btn" aria-label="Settings" title="Settings">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <div class="game-wrapper">
+                <div class="game-status">
+                    <div class="current-player" id="current-player" aria-live="polite">
+                        <span class="player-indicator" id="player-indicator"></span>
+                        <span id="player-text">Player X's turn</span>
+                    </div>
+                    <button class="btn btn-secondary btn-sm" id="undo-btn" aria-label="Undo last move" disabled>
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+                        <span>Undo</span>
+                    </button>
+                </div>
+
+                <div class="board-container" role="region" aria-label="Game board">
+                    <svg class="win-line" id="win-line" aria-hidden="true">
+                        <line id="win-line-path" stroke-linecap="round" />
+                    </svg>
+                    <div class="board" id="board" role="grid" aria-label="Tic Tac Toe board">
+                        <button class="cell" data-index="0" role="gridcell" aria-label="Cell 1, row 1 column 1" tabindex="0"></button>
+                        <button class="cell" data-index="1" role="gridcell" aria-label="Cell 2, row 1 column 2" tabindex="0"></button>
+                        <button class="cell" data-index="2" role="gridcell" aria-label="Cell 3, row 1 column 3" tabindex="0"></button>
+                        <button class="cell" data-index="3" role="gridcell" aria-label="Cell 4, row 2 column 1" tabindex="0"></button>
+                        <button class="cell" data-index="4" role="gridcell" aria-label="Cell 5, row 2 column 2" tabindex="0"></button>
+                        <button class="cell" data-index="5" role="gridcell" aria-label="Cell 6, row 2 column 3" tabindex="0"></button>
+                        <button class="cell" data-index="6" role="gridcell" aria-label="Cell 7, row 3 column 1" tabindex="0"></button>
+                        <button class="cell" data-index="7" role="gridcell" aria-label="Cell 8, row 3 column 2" tabindex="0"></button>
+                        <button class="cell" data-index="8" role="gridcell" aria-label="Cell 9, row 3 column 3" tabindex="0"></button>
+                    </div>
+                </div>
+
+                <div class="score-board" aria-label="Score board">
+                    <div class="score-item">
+                        <span class="score-label">Player X</span>
+                        <span class="score-value" id="score-x">0</span>
+                    </div>
+                    <div class="score-item draws">
+                        <span class="score-label">Draws</span>
+                        <span class="score-value" id="score-draws">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">Player O</span>
+                        <span class="score-value" id="score-o">0</span>
+                    </div>
+                </div>
+
+                <div class="game-actions">
+                    <button class="btn btn-primary" id="new-game-btn">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        <span>New Game</span>
+                    </button>
+                    <button class="btn btn-secondary" id="reset-scores-btn">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                        <span>Reset Scores</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="info-panel">
+                <details class="info-section">
+                    <summary>How to Play</summary>
+                    <div class="info-content">
+                        <ul>
+                            <li>Players take turns placing X and O on the 3x3 grid</li>
+                            <li>First to get 3 in a row (horizontal, vertical, or diagonal) wins</li>
+                            <li>If all 9 cells are filled with no winner, it's a draw</li>
+                            <li>Press <kbd>1</kbd>-<kbd>9</kbd> on keyboard to play cells</li>
+                            <li>Use <strong>Undo</strong> to take back the last move</li>
+                        </ul>
+                    </div>
+                </details>
+                <details class="info-section">
+                    <summary>AI Difficulty</summary>
+                    <div class="info-content">
+                        <ul>
+                            <li><strong>Easy:</strong> Makes random valid moves</li>
+                            <li><strong>Medium:</strong> 50% optimal, 50% random</li>
+                            <li><strong>Hard:</strong> Always plays optimally (unbeatable)</li>
+                        </ul>
+                    </div>
+                </details>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <p>Built with vanilla HTML, CSS & JavaScript — Part of Student Developer Portfolio</p>
+        </footer>
+    </div>
+
+    <div class="modal" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="settings-title">Settings</h2>
+                <button class="modal-close" id="modal-close" aria-label="Close settings">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-group">
+                    <h3>Game Mode</h3>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="game-mode" value="pvp" id="mode-pvp">
+                            <span class="radio-custom"></span>
+                            <span>Two Player (PvP)</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="game-mode" value="pve" id="mode-pve">
+                            <span class="radio-custom"></span>
+                            <span>vs AI (PvE)</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="setting-group" id="difficulty-group" hidden>
+                    <h3>AI Difficulty</h3>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="difficulty" value="easy" id="diff-easy">
+                            <span class="radio-custom"></span>
+                            <span>Easy</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="difficulty" value="medium" id="diff-medium">
+                            <span class="radio-custom"></span>
+                            <span>Medium</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="difficulty" value="hard" id="diff-hard">
+                            <span class="radio-custom"></span>
+                            <span>Hard</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="setting-group">
+                    <h3>Theme</h3>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="theme" value="light" id="theme-light">
+                            <span class="radio-custom"></span>
+                            <span>Light</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="theme" value="dark" id="theme-dark">
+                            <span class="radio-custom"></span>
+                            <span>Dark</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="theme" value="system" id="theme-system">
+                            <span class="radio-custom"></span>
+                            <span>System</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
